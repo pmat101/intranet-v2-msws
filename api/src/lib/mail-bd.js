@@ -168,7 +168,7 @@ async function sendLeadCreated(payload, caller, ids) {
     cc: [INFO],
     submittedBy: caller.email,
     subject:
-      `New Proposal lead for ${payload.customerCompany} having ID ` +
+      `BD01A- New Proposal lead for ${payload.customerCompany} having ID ` +
       `${ids.proposalID} has been created successfully`,
     html: wrap(
       `<p>Dear ${esc(caller.name || caller.email)},</p>
@@ -244,7 +244,7 @@ async function sendProposalRecorded(pcode, caller, d) {
     cc: [GLACIER],
     submittedBy: caller.email,
     subject:
-      `Quote set for ${pcode}: asking ${lakh(d.pbl3First)} lakh, ` +
+      `BD01B- Quote set for ${pcode}: asking ${lakh(d.pbl3First)} lakh, ` +
       `floor ${lakh(d.pbl2Minimum)} lakh`,
     html: wrap(
       `<p>The quote ladder has been recorded for <strong>${esc(pcode)}</strong>
@@ -290,7 +290,7 @@ async function sendProposalSent(pcode, caller, d) {
     to: [caller.email],
     cc: [TOP_MANAGEMENT, GLACIER],
     submittedBy: caller.email,
-    subject: `Proposal sent to the client for ${pcode}`,
+    subject: `BD01B- Proposal sent to the client for ${pcode}`,
     html: wrap(
       `<p>The proposal package for <strong>${esc(pcode)}</strong> has been
        recorded as sent to the client.</p>`,
@@ -357,8 +357,8 @@ async function sendCommercialsRecorded(pcode, caller, d) {
   const escalated = d.needsEscalation;
 
   const subject = escalated
-    ? `ESCALATION, ${pcode}, margin ${d.marginPct} per cent, below the floor`
-    : `Commercials agreed for ${pcode}: ${lakh(d.quote)} lakh at ${d.marginPct} per cent`;
+    ? `BD02a- ESCALATION, ${pcode}, margin ${d.marginPct} per cent, below the floor`
+    : `BD02a- Commercials agreed for ${pcode}: ${lakh(d.quote)} lakh at ${d.marginPct} per cent`;
 
   const intro = escalated
     ? `<p style="border-left:4px solid #b3372b;padding-left:12px;">
@@ -455,7 +455,7 @@ async function sendBillingStarted(pcode, caller, d) {
     to: [ACCOUNTS, caller.email],
     cc: [GLACIER, INFO],
     submittedBy: caller.email,
-    subject: `Billing started for ${pcode}: work order ${lakh(d.workOrderValue)} lakh`,
+    subject: `BD02- Billing started for ${pcode}: work order ${lakh(d.workOrderValue)} lakh`,
     html: wrap(
       `<p>The client has accepted <strong>${esc(pcode)}</strong> and the expense
        ledger is open. Recorded by ${esc(caller.name || caller.email)}.</p>`,
@@ -553,7 +553,7 @@ async function sendHandoverFiled(pcode, caller, d) {
     cc,
     submittedBy: caller.email,
     subject:
-      `New Project ${String(d.projectName || "").slice(0, 84)} with PCode ` +
+      `BD03- New Project ${String(d.projectName || "").slice(0, 84)} with PCode ` +
       `${pcode} has been won and assigned to ${d.deliveryPool}`,
     html: wrap(
       `<p><strong>${esc(pcode)}</strong> has been handed to the
@@ -616,7 +616,7 @@ async function sendProjectClosed(pcode, caller, d) {
     cc: [ACCOUNTS, TOP_MANAGEMENT, INFO],
     submittedBy: caller.email,
     subject:
-      `Closed: ${pcode}` +
+      `BD05- Closed: ${pcode}` +
       (d.lessonTexts && d.lessonTexts.length
         ? `, ${d.lessonTexts.length} lesson${d.lessonTexts.length === 1 ? "" : "s"} recorded`
         : ""),
@@ -657,7 +657,7 @@ async function sendProjectLost(pcode, caller, d) {
     to: [TOP_MANAGEMENT, caller.email],
     cc: [GLACIER, INFO],
     submittedBy: caller.email,
-    subject: `Lost at ${d.stageAtOutcome}: ${pcode}, ${d.reasonCategory}`,
+    subject: `BD00- Lost at ${d.stageAtOutcome}: ${pcode}, ${d.reasonCategory}`,
     html: wrap(
       `<p><strong>${esc(pcode)}</strong> has been recorded as lost by
        ${esc(caller.name || caller.email)}.</p>`,
@@ -689,7 +689,7 @@ async function sendProjectReopened(pcode, caller, d) {
     to: [TOP_MANAGEMENT, caller.email],
     cc: [GLACIER, INFO],
     submittedBy: caller.email,
-    subject: `Reopened: ${pcode} is back in the pipeline at ${d.stage}`,
+    subject: `BD00- Reopened: ${pcode} is back in the pipeline at ${d.stage}`,
     html: wrap(
       `<p><strong>${esc(pcode)}</strong> has been brought back into the pipeline
        by ${esc(caller.name || caller.email)}. Everything previously entered is
