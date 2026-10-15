@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "Copy this file to api/local.settings.json and fill in real values.",
+    "local.settings.json is gitignored and must NEVER be committed.",
+    "Required keys (see api/src/functions/health.js): TENANT_ID, CLIENT_ID, CLIENT_SECRET, SITE_ID.",
+    "The four MAIL_* standing addresses and the FUNCTIONS/Storage keys are optional;",
+    "MAIL_* fall back to the legacy @perfactgroup.in defaults in api/src/lib/mail-bd.js."
+  ],
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+
+    "TENANT_ID": "<entra-tenant-guid>",
+    "CLIENT_ID": "a0640e62-6b90-4c4b-999c-0ed595a6b4c8",
+    "CLIENT_SECRET": "<app-registration-client-secret>",
+    "SITE_ID": "<hostname>,<site-guid>,<web-guid>",
+
+    "MAIL_DOMAIN": "perfactgroup.in",
+    "MAIL_GLACIER": "glacier@perfactgroup.in",
+    "MAIL_ARCTIC": "arctic@perfactgroup.in",
+    "MAIL_INFO": "info@perfactgroup.in",
+    "MAIL_TOP_MANAGEMENT": "topmanagement@perfactgroup.in",
+    "MAIL_ACCOUNTS": "accounts@perfactgroup.in",
+    "MAIL_OPERATIONS_COUNCIL": "operations.council@perfactgroup.in",
+    "MAIL_SENDER_SUPPORT": "",
+    "MAIL_SENDER_ADMIN": "",
+    "MAIL_REDIRECT_ALL": ""
+  }
+}
