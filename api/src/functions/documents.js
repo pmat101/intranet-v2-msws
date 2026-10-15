@@ -83,6 +83,49 @@ async function uploadToDrive(pcode, fileName, bytes, contentType) {
   return res.json();
 }
 
+/**
+ * The names of the files actually present in a project's folder.
+ *
+ * A document is two things: the file in the folder, and a row in
+ * ProjectDocuments describing it. The page lists the rows, so a file deleted
+ * directly in SharePoint left a link to nothing. Checking the folder means a
+ * row is shown only while its file exists, and a file restored from the
+ * recycle bin reappears by itself, since its row was never touched.
+ *
+ * Returns an empty set when the folder itself is gone, and null when the
+ * folder cannot be read: in that case nothing is hidden, because hiding real
+ * files is worse than showing a stale link.
+ */
+async function folderFileNames(pcode) {
+  const token = await getAppToken();
+  const url =
+    `https://graph.microsoft.com/v1.0/sites/${SITE_ID}` +
+    `/drive/root:/${encodeURIComponent(pcode)}:/children?$select=name&$top=999`;
+  const res = await fetch(url, {
+    headers: { Authorization: "Bearer " + token },
+  });
+  if (res.status === 404) return new Set();
+  if (!res.ok) return null;
+  const data = await res.json();
+  return new Set((data.value || []).map((i) => i.name));
+}
+
+/** Sends one file to the site's recycle bin, from which it can be restored. */
+async function recycleFile(pcode, fileName) {
+  const token = await getAppToken();
+  const url =
+    `https://graph.microsoft.com/v1.0/sites/${SITE_ID}` +
+    `/drive/root:/${encodeURIComponent(pcode)}/${encodeURIComponent(fileName)}`;
+  const res = await fetch(url, {
+    method: "DELETE",
+    headers: { Authorization: "Bearer " + token },
+  });
+  // 404 means it is already gone, which is the outcome wanted.
+  if (!res.ok && res.status !== 404) {
+    throw new Error(`Removal failed: ${res.status} ${await res.text()}`);
+  }
+}
+
 async function handle(request, context) {
   let caller;
   try {
@@ -260,8 +303,11 @@ app.http("listDocuments", {
           `&$filter=${encodeURIComponent(`fields/PCode eq '${pcode}'`)}`,
       );
 
+      // Only rows whose file is still in the folder.
+      const present = await folderFileNames(pcode).catch(() => null);
       const rows = (r.value || [])
         .map((i) => i.fields)
+        .filter((f) => !present || present.has(f.FileName))
         .map((f) => ({
           documentId: f.DocumentID,
           documentType: f.DocumentType,
@@ -284,6 +330,102 @@ app.http("listDocuments", {
     } catch (err) {
       context.log("UNHANDLED in listDocuments:", err.stack || String(err));
       return fail(500, "unexpected", "The documents could not be listed");
+    }
+  },
+});
+
+// Who may remove an upload. Removal is recorded, and the file can be restored
+// from the recycle bin, so it is not limited to Admin.
+const MAY_REMOVE = ["BD", "Admin", "CSO", "COO"];
+
+/**
+ * Removes an uploaded document from a project.
+ *
+ * The file goes to the site's recycle bin; the ProjectDocuments row is kept,
+ * and hidden by the list because its file is gone. So nothing is destroyed:
+ * restoring the file brings the document back. ChangeLog records who removed
+ * it, when and why.
+ */
+app.http("removeDocument", {
+  methods: ["POST"],
+  authLevel: "anonymous",
+  route: "documents/remove",
+  handler: async (request, context) => {
+    try {
+      let caller, entry;
+      try {
+        caller = await verifyRequest(request);
+        entry = await resolveRole(caller.email);
+      } catch (err) {
+        return fail(
+          err.code === "no_role" ? 403 : 401,
+          err.code || "auth_failed",
+          err.message,
+        );
+      }
+      if (!MAY_REMOVE.includes(entry.role)) {
+        return fail(
+          403,
+          "not_permitted",
+          `Role ${entry.role} may not remove documents`,
+        );
+      }
+
+      let p;
+      try {
+        p = await request.json();
+      } catch {
+        return fail(400, "bad_json", "The request body was not valid JSON");
+      }
+      const documentId = String(p.documentId || "").trim();
+      const reason = String(p.reason || "").trim();
+      if (!documentId)
+        return fail(400, "validation_failed", "A document is required");
+      if (!reason)
+        return fail(
+          400,
+          "validation_failed",
+          "Say why this document is being removed",
+        );
+
+      const row = await findOne(
+        "ProjectDocuments",
+        `fields/DocumentID eq '${documentId}'`,
+      );
+      if (!row)
+        return fail(404, "no_such_document", `No document ${documentId}`);
+      const f = row.fields;
+
+      await recycleFile(f.PCode, f.FileName);
+
+      const nowIso = new Date().toISOString();
+      const changeId =
+        "CHG-" + String(await allocate("change_serial")).padStart(6, "0");
+      await graph("POST", `/sites/${SITE_ID}/lists/ChangeLog/items`, {
+        fields: {
+          Title: changeId,
+          ChangeID: changeId,
+          PCode: f.PCode,
+          ListName: "ProjectDocuments",
+          FieldName: "File",
+          OldValue: `${documentId}, ${f.DocumentType}, ${f.FileName}`,
+          NewValue: "Removed to the recycle bin",
+          ChangedByEmail: caller.email,
+          ChangedAtIso: nowIso,
+          Reason: reason,
+        },
+      });
+
+      context.log(
+        `${f.PCode} document ${documentId} removed by ${caller.email}: ${reason}`,
+      );
+      return {
+        status: 200,
+        jsonBody: { ok: true, data: { documentId, pcode: f.PCode, changeId } },
+      };
+    } catch (err) {
+      context.log("UNHANDLED in removeDocument:", err.stack || String(err));
+      return fail(500, "unexpected", "The document could not be removed");
     }
   },
 });

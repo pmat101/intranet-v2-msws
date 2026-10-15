@@ -444,6 +444,21 @@
         color: var(--ink-soft);
       }
 
+      .doc-remove {
+        font: inherit;
+        font-size: 0.75rem;
+        cursor: pointer;
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+        padding: 5px 10px;
+        border-radius: var(--radius-input);
+      }
+      .doc-remove:hover {
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
       .upload {
         border-top: 1px solid var(--line);
         margin-top: 14px;
@@ -904,10 +919,35 @@
                 <div class="dmeta">${esc(r.uploadedBy)} &middot; ${shortDate(r.uploadedAt)}
                   ${r.sizeKb ? " &middot; " + r.sizeKb + " KB" : ""}</div>
               </div>
+              <button type="button" class="doc-remove" data-id="${esc(r.documentId)}">Remove</button>
             </div>`,
               )
               .join("")
           : `<div class="empty" style="padding:20px">Nothing uploaded yet.</div>`;
+
+        for (const btn of $("documents").querySelectorAll(".doc-remove")) {
+          btn.onclick = async () => {
+            const reason = window.prompt("Why is this document being removed?");
+            if (reason === null) return;
+            if (!reason.trim()) {
+              alert("A reason is needed to remove a document.");
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = "Removing...";
+            try {
+              await api.post("documents/remove", {
+                documentId: btn.dataset.id,
+                reason: reason.trim(),
+              });
+              await renderDocuments(pcode);
+            } catch (e) {
+              btn.disabled = false;
+              btn.textContent = "Remove";
+              alert(e.message || "The document could not be removed.");
+            }
+          };
+        }
       }
 
       /**
