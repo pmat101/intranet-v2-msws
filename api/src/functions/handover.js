@@ -412,8 +412,11 @@ async function handle(request, context) {
     otherPersons: persons,
     otherPersonEmails: persons.map((x) => x.email).filter(Boolean),
     milestones: seeded,
+    travellingBorneBy: p.travellingBorneBy,
+    travellingBorneByOtherSpecify: p.travellingBorneByOtherSpecify,
+    overheadExpensesBorneBy: p.overheadExpensesBorneBy,
+    termsAndConditions: String(p.termsAndConditions || "").trim(),
     remarks: String(p.remarks || "").trim(),
-    
   });
   if (!mail.sent) context.log(`Handover mail not sent: ${mail.reason}`);
 

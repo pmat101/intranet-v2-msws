@@ -594,6 +594,21 @@ async function sendHandoverFiled(pcode, caller, d) {
         ) +
         section("Any other person whom details to be shared", personRows) +
         section("Project Milestones and Billing Plan", milestoneRows) +
+        section(
+          "Terms",
+          (d.travellingBorneBy
+            ? row(
+                "Travelling Borne By",
+                specified(d.travellingBorneBy, d.travellingBorneByOtherSpecify),
+              )
+            : "") +
+            (d.overheadExpensesBorneBy
+              ? row("Overhead Expenses Borne By", d.overheadExpensesBorneBy)
+              : "") +
+            (d.termsAndConditions
+              ? row("Terms and Conditions", d.termsAndConditions)
+              : ""),
+        ) +
         (d.remarks ? section("Remarks", row("Remarks", d.remarks)) : ""),
       "Perfact Intranet, BD Pipeline. Accounts will bill against the plan " +
         "above as milestones are achieved.",
