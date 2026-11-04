@@ -582,10 +582,10 @@
   <section class="wrap">
 
     <div class="shead">
-      <h2 id="team-title">Teams</h2>
-    </div>
+      <h2>Teams</h2>
+   </div>
 
-    <div id="team"></div>
+   <div id="team-slider"></div>
 
   </section>
 
@@ -641,13 +641,15 @@ loadTopbar();
 <script src="/lib/vendor/msal-browser.min.js"></script>
 
 
-<script type="module">
+<<script type="module">
 
 import {
   initAuth,
   signIn,
   getAccount
 } from "/lib/auth.js";
+
+import { startTeamSlider } from "/lib/team-slider.js";
 
 
 /* DATA */
@@ -977,6 +979,7 @@ async function start(){
 
   render();
   setupSearch();
+  startTeamSlider($("team-slider"));
 
 }
 
