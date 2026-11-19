@@ -9,6 +9,9 @@ const { sendHandoverFiled } = require("../lib/mail-bd");
 const MAY_SUBMIT = ["BD", "TeamHead", "Admin", "CSO", "COO"];
 
 const POOLS = [
+  "Canal",
+  "Delta",
+  "Estuary",
   "Fountain",
   "Ocean",
   "Pond",
