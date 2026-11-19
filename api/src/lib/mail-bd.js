@@ -30,6 +30,9 @@ const MAIL_DOMAIN = process.env.MAIL_DOMAIN || "perfactgroup.in";
 // is derived rather than looked up. A pool that is not on the list returns null
 // rather than a plausible but dead address.
 const POOLS = [
+  "Canal",
+  "Delta",
+  "Estuary",
   "Fountain",
   "Ocean",
   "Pond",
