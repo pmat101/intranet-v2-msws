@@ -73,6 +73,9 @@ const stage5 = [
         type: "choice",
         indexed: true,
         choices: [
+          "Canal",
+          "Delta",
+          "Estuary",
           "Fountain",
           "Ocean",
           "Pond",
