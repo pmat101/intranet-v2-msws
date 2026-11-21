@@ -1,0 +1,1681 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Council System | Perfact Group</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #145A38;
+    --secondary: #238653;
+    --accent: #3C9B67;
+    --light: #E8F2EB;
+    --background: #F3F8F4;
+    --text: #263D32;
+    --muted: #75877B;
+    --border: #E1EBE3;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(135deg, #10452D, #238653);
+    padding: 65px 35px;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before,
+.header::after {
+    content: "";
+    position: absolute;
+    border: 35px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::before {
+    width: 250px;
+    height: 250px;
+    top: -140px;
+    left: -90px;
+}
+
+.header::after {
+    width: 300px;
+    height: 300px;
+    bottom: -190px;
+    right: -80px;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    padding: 7px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.header h2 {
+    font-size: 17px;
+    font-weight: 500;
+    color: #D8EBDD;
+    margin-bottom: 12px;
+}
+
+.header p {
+    max-width: 720px;
+    margin: auto;
+    font-size: 14px;
+    color: #E4F1E7;
+}
+
+/* SECTIONS */
+
+.section {
+    margin-top: 38px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* INTRODUCTION */
+
+.intro-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(20,90,56,0.04);
+}
+
+.intro-card p {
+    color: #65776B;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* COUNCIL STRUCTURE */
+
+.structure-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.structure-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.structure-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20,90,56,0.08);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.card-top h3 {
+    font-size: 17px;
+    color: var(--primary);
+}
+
+.card-top span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.structure-card p {
+    font-size: 13px;
+    color: #708075;
+    line-height: 1.8;
+}
+
+.card-tag {
+    display: inline-block;
+    background: #E4F5E9;
+    color: #176B45;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+/* ADMINISTRATIVE HIERARCHY */
+
+.hierarchy {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.hierarchy-item {
+    max-width: 620px;
+    margin: auto;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.hierarchy-item h3 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.hierarchy-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hierarchy-item.governing {
+    background: #E4F2E8;
+    border: 2px solid #7BB38B;
+}
+
+.hierarchy-item.major {
+    background: #EDF6EF;
+    border: 1px solid #B8D8C0;
+}
+
+.hierarchy-item.working {
+    background: #F6FAF6;
+    border: 1px solid #D8E9DB;
+}
+
+.connector {
+    width: 2px;
+    height: 30px;
+    background: #78AB86;
+    margin: auto;
+}
+
+.connector-text {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #548365;
+    margin: 3px 0;
+    letter-spacing: 1px;
+}
+
+/* ACTIVE MAJOR COUNCILS */
+
+.council-container {
+    background: #F3F8F4;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.council-main-card {
+    max-width: 850px;
+    margin: 0 auto 35px;
+    padding: 28px;
+    background: white;
+    border: 1px solid #B8D8C0;
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(20,90,56,0.08);
+    transition: 0.3s;
+}
+
+.council-main-card:hover,
+.council-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary);
+    box-shadow: 0 8px 20px rgba(20,90,56,0.12);
+}
+
+.council-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.council-main-card h3 {
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.council-main-card p,
+.council-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.council-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.council-card {
+    background: white;
+    border: 1px solid #DCE9DF;
+    border-radius: 13px;
+    padding: 23px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.council-card span {
+    font-size: 23px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.council-card h3 {
+    color: var(--primary);
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+/* COUNCIL POPUP */
+
+.council-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(15,35,24,0.65);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+.council-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    animation: popup 0.25s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    border: none;
+    background: #E8F2EB;
+    color: #176B45;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    padding-right: 35px;
+}
+
+.modal-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    background: var(--light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.modal-header h2 {
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.modal-header p {
+    color: #829187;
+    font-size: 12px;
+}
+
+.modal-body {
+    padding: 22px 0;
+}
+
+.modal-section {
+    margin-bottom: 25px;
+}
+
+.modal-section h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 13px;
+}
+
+.modal-section ul {
+    list-style: none;
+}
+
+.modal-section li {
+    padding: 11px 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #F3F8F4;
+    color: #52685A;
+    font-size: 13px;
+    border-left: 3px solid var(--secondary);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.modal-footer span {
+    font-size: 11px;
+    font-weight: 800;
+    color: #8BA293;
+    letter-spacing: 1px;
+}
+
+.modal-footer button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 9px 23px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.modal-footer button:hover {
+    background: var(--secondary);
+}
+
+/* WORKING GROUP STRUCTURE */
+
+.wg-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.wg-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.wg-card h3 {
+    font-size: 17px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.wg-card .sub {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.responsibility {
+    list-style: none;
+}
+
+.responsibility li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #EDF2EE;
+    color: #65776B;
+    font-size: 13px;
+}
+
+.responsibility li:last-child {
+    border-bottom: none;
+}
+
+.check {
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+/* TENURE */
+
+.tenure {
+    margin-top: 20px;
+    background: linear-gradient(110deg,#145A38,#238653);
+    padding: 25px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+.tenure-icon {
+    font-size: 35px;
+}
+
+.tenure h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.tenure p {
+    color: #DCEDE1;
+    font-size: 13px;
+}
+
+/* KPI */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.kpi-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 23px;
+    transition: 0.3s;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(20,90,56,0.07);
+}
+
+.kpi-number {
+    font-size: 30px;
+    font-weight: 800;
+    color: #A4C8AC;
+    margin-bottom: 8px;
+}
+
+.kpi-card h3 {
+    font-size: 15px;
+    color: var(--primary);
+    margin-bottom: 9px;
+}
+
+.kpi-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* REVIEW PROCESS */
+
+.review-list {
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.review-item {
+    display: flex;
+    gap: 20px;
+    padding-bottom: 25px;
+    position: relative;
+}
+
+.review-item:last-child {
+    padding-bottom: 0;
+}
+
+.review-marker {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #E4F2E8;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    z-index: 1;
+}
+
+.review-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 42px;
+    bottom: 0;
+    width: 2px;
+    background: #C9E1CE;
+}
+
+.review-content h3 {
+    color: var(--primary);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.review-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    background: linear-gradient(135deg,#10452D,#238653);
+    padding: 35px 20px;
+    text-align: center;
+    color: white;
+    border-radius: 14px;
+    margin-top: 38px;
+}
+
+.footer h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    color: #DCEDE1;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .header h1 {
+        font-size: 35px;
+    }
+}
+
+@media(max-width:800px) {
+    .council-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .header {
+        padding: 45px 20px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header h2 {
+        font-size: 14px;
+    }
+
+    .structure-grid,
+    .wg-layout,
+    .kpi-grid,
+    .council-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .hierarchy {
+        padding: 18px;
+    }
+
+    .tenure {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .intro-card {
+        padding: 20px;
+    }
+
+    .council-container {
+        padding: 15px;
+    }
+
+    .council-main-card h3 {
+        font-size: 19px;
+    }
+
+    .modal-content {
+        padding: 22px 18px;
+    }
+
+    .modal-header h2 {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+
+            <div class="header-tag">
+                ORGANISATIONAL GOVERNANCE FRAMEWORK
+            </div>
+
+            <h1>Council System</h1>
+
+            <h2>
+                A System for Administration and Delegation of
+                Management, Quality and Welfare Objectives
+            </h2>
+
+            <p>
+                A structured governance framework designed to
+                strengthen administration, delegate responsibilities,
+                improve accountability and achieve organisational objectives.
+            </p>
+
+        </div>
+    </header>
+
+
+    <!-- 01 COUNCIL STRUCTURE -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>01. Council Structure</h2>
+            <p>
+                Understanding the governance framework and responsibilities
+                of Councils and Working Groups.
+            </p>
+        </div>
+
+        <div class="intro-card">
+
+            <p>
+                The Council System establishes a structured framework
+                for the administration and delegation of management,
+                quality and welfare objectives. It ensures that
+                responsibilities are distributed effectively across
+                different levels of governance, enabling better
+                coordination, decision-making and accountability.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 02 MAJOR COUNCILS AND WORKING GROUPS -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>02. Major Councils & Working Groups</h2>
+            <p>
+                Two key components responsible for governance,
+                recommendations and execution of specific objectives.
+            </p>
+        </div>
+
+        <div class="structure-grid">
+
+            <div class="structure-card">
+
+                <div class="card-top">
+                    <div class="card-icon">🏛️</div>
+
+                    <div>
+                        <h3>Major Councils</h3>
+                        <span>Steering & Recommendation Body</span>
+                    </div>
+                </div>
+
+                <p>
+                    Major Councils shall govern their assigned portfolio
+                    and consist of 5 members who perform the role of
+                    a recommendation body.
+                    <br><br>
+                    These Councils will be responsible and accountable
+                    for recommending policy changes, taking administrative
+                    action, designating Working Groups for specific
+                    objectives and achieving key results.
+                </p>
+
+                <span class="card-tag">5 MEMBERS</span>
+
+            </div>
+
+
+            <div class="structure-card">
+
+                <div class="card-top">
+                    <div class="card-icon">👥</div>
+
+                    <div>
+                        <h3>Working Groups</h3>
+                        <span>Execution & Implementation Body</span>
+                    </div>
+                </div>
+
+                <p>
+                    Working Groups are smaller bodies created under
+                    the direction of a Council with a specific mandate.
+                    <br><br>
+                    They are responsible and accountable for a specific
+                    portfolio and report to the Council that created them.
+                    Each Working Group consists of up to 5 individuals
+                    with a Working Group Leader responsible for
+                    governance and achievements.
+                </p>
+
+                <span class="card-tag">UP TO 5 MEMBERS</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 03 ADMINISTRATIVE STRUCTURE -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>03. Administrative Structure</h2>
+            <p>
+                Three levels of governance with clearly defined
+                decision-making and execution responsibilities.
+            </p>
+        </div>
+
+        <div class="hierarchy">
+
+            <div class="hierarchy-item governing">
+
+                <h3>🏢 Governing Council</h3>
+
+                <p>
+                    Decision-Making Body
+                    <br>
+                    Acts on the recommendations of various Councils.
+                </p>
+
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="connector-text">RECOMMENDATIONS</div>
+
+            <div class="hierarchy-item major">
+
+                <h3>🏛️ Major Council</h3>
+
+                <p>
+                    Steering Body
+                    <br>
+                    Responsible for assigned portfolios and
+                    providing recommendations to Governing Council.
+                </p>
+
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="connector-text">DELEGATION & DIRECTION</div>
+
+            <div class="hierarchy-item working">
+
+                <h3>👥 Working Groups</h3>
+
+                <p>
+                    Execution Body
+                    <br>
+                    Smaller groups of up to 5 members created by
+                    Major Councils to complete specific mandates.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 04 ACTIVE MAJOR COUNCILS -->
+    <section class="section" id="active-councils">
+
+        <div class="section-heading">
+            <h2>04. Active Major Councils</h2>
+            <p>
+                Explore Council members and their key responsibilities.
+                Click on a Council to view full details.
+            </p>
+        </div>
+
+        <div class="council-container">
+
+            <!-- GOVERNING COUNCIL -->
+            <div class="council-main-card"
+                 onclick="openCouncil('governing')">
+
+                <div class="council-icon">🏛️</div>
+
+                <h3>Governing Council</h3>
+
+                <p>Click to view full details</p>
+
+            </div>
+
+
+            <div class="council-grid">
+
+                <!-- OPERATIONS -->
+                <div class="council-card"
+                     onclick="openCouncil('operations')">
+
+                    <span>🛠️</span>
+
+                    <h3>Operations Council</h3>
+
+                    <p>Click to view full details</p>
+
+                </div>
+
+
+                <!-- EXTERNAL AFFAIRS -->
+                <div class="council-card"
+                     onclick="openCouncil('external')">
+
+                    <span>🌐</span>
+
+                    <h3>External Affairs Council</h3>
+
+                    <p>Click to view full details</p>
+
+                </div>
+
+
+                <!-- INTERNAL AFFAIRS -->
+                <div class="council-card"
+                     onclick="openCouncil('internal')">
+
+                    <span>🏢</span>
+
+                    <h3>Internal Affairs Council</h3>
+
+                    <p>Click to view full details</p>
+
+                </div>
+
+
+                <!-- QUALITY CONTROL -->
+                <div class="council-card"
+                     onclick="openCouncil('quality')">
+
+                    <span>🧪</span>
+
+                    <h3>Quality Control Council</h3>
+
+                    <p>Click to view full details</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COUNCIL DETAILS POPUP -->
+    <div class="council-modal"
+         id="councilModal"
+         onclick="closeCouncilOutside(event)">
+
+        <div class="modal-content">
+
+            <button class="modal-close"
+                    onclick="closeCouncil()"
+                    aria-label="Close popup">
+                &times;
+            </button>
+
+            <div class="modal-header">
+
+                <div class="modal-icon" id="modalIcon">
+                    🏛️
+                </div>
+
+                <div>
+                    <h2 id="modalTitle">Council Name</h2>
+                    <p>Members & Key Responsibilities</p>
+                </div>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="modal-section">
+
+                    <h3>👥 Council Members</h3>
+
+                    <ul id="memberList"></ul>
+
+                </div>
+
+
+                <div class="modal-section">
+
+                    <h3>🎯 Key Responsibilities</h3>
+
+                    <ul id="responsibilityList"></ul>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <span>COUNCIL SYSTEM</span>
+
+                <button onclick="closeCouncil()">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 05 WORKING GROUP STRUCTURE -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>05. Working Group Structure</h2>
+            <p>
+                Each Working Group consists of 3–5 members with
+                clearly assigned leadership and responsibilities.
+            </p>
+        </div>
+
+        <div class="wg-layout">
+
+            <!-- TEAM LEADER -->
+            <div class="wg-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon">👨‍💼</div>
+
+                    <div>
+                        <h3>Team Leader (TH+)</h3>
+                        <span>Leadership & Coordination</span>
+                    </div>
+
+                </div>
+
+                <p class="sub">
+                    Responsible for the governance and overall
+                    performance of the Working Group.
+                </p>
+
+                <ul class="responsibility">
+
+                    <li>
+                        <span class="check">✓</span>
+                        Team Building
+                    </li>
+
+                    <li>
+                        <span class="check">✓</span>
+                        Coordinate Workload
+                    </li>
+
+                    <li>
+                        <span class="check">✓</span>
+                        Primary Contact Person
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- TEAM MEMBER -->
+            <div class="wg-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon">🙋</div>
+
+                    <div>
+                        <h3>Team Member (Any)</h3>
+                        <span>Participation & Execution</span>
+                    </div>
+
+                </div>
+
+                <p class="sub">
+                    Responsible for participating in meetings
+                    and completing allocated responsibilities.
+                </p>
+
+                <ul class="responsibility">
+
+                    <li>
+                        <span class="check">✓</span>
+                        Attend Meetings
+                    </li>
+
+                    <li>
+                        <span class="check">✓</span>
+                        Complete Objectives
+                    </li>
+
+                    <li>
+                        <span class="check">✓</span>
+                        Taking Minutes
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- TENURE -->
+        <div class="tenure">
+
+            <div class="tenure-icon">⏳</div>
+
+            <div>
+                <h3>Working Group Tenure – Maximum 18 Months</h3>
+
+                <p>
+                    The tenure of a Working Group may extend up to
+                    a maximum of 18 months. After this period,
+                    the reporting Council will conduct a review
+                    of the Working Group's activities.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="intro-card" style="margin-top:18px;">
+
+            <p>
+                <strong style="color:#176B45;">
+                    Accountability:
+                </strong>
+
+                The Working Group Leader will be responsible for
+                the completion of objectives and achievement of KPIs,
+                while Working Group Members will be responsible
+                for completing all tasks allocated to them.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 06 KEY PERFORMANCE INDICATORS -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>06. Key Performance Indicators (KPIs)</h2>
+            <p>
+                Performance indicators used to measure Council
+                effectiveness, efficiency and achievement.
+            </p>
+        </div>
+
+        <div class="kpi-grid">
+
+            <div class="kpi-card">
+
+                <div class="kpi-number">01</div>
+
+                <h3>Decision Making</h3>
+
+                <p>
+                    Number of tasks completed from start to end
+                    in a quarter. Each KRA will have multiple objectives.
+                </p>
+
+            </div>
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-number">02</div>
+
+                <h3>Turn-Around-Time</h3>
+
+                <p>
+                    Average time taken from an issue being reported
+                    to the resolution being communicated via email.
+                </p>
+
+            </div>
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-number">03</div>
+
+                <h3>MoM Publication</h3>
+
+                <p>
+                    Minutes of Meeting should be sent to the
+                    Governing Council every week on time.
+                </p>
+
+            </div>
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-number">04</div>
+
+                <h3>Reviews Held</h3>
+
+                <p>
+                    Number of meetings held and attended by
+                    the majority of members in a quarter.
+                </p>
+
+            </div>
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-number">05</div>
+
+                <h3>Recommendations</h3>
+
+                <p>
+                    Number of recommendations submitted
+                    to the Governing Council.
+                </p>
+
+            </div>
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-number">06</div>
+
+                <h3>Monthly Objectives & Achievement</h3>
+
+                <p>
+                    Publishing monthly Council objectives along
+                    with the percentage achieved against
+                    annual targets.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 07 REVIEW AND MONITORING -->
+    <section class="section">
+
+        <div class="section-heading">
+            <h2>07. Review & Monitoring Framework</h2>
+            <p>
+                Regular reviews to monitor progress, evaluate
+                performance and ensure achievement of annual targets.
+            </p>
+        </div>
+
+        <div class="review-list">
+
+
+            <div class="review-item">
+
+                <div class="review-marker">01</div>
+
+                <div class="review-content">
+
+                    <h3>Council Meetings</h3>
+
+                    <p>
+                        Councils will meet at least twice every month,
+                        supplemented by active engagement through
+                        chat and email. Working Groups will hold
+                        meetings every week.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="review-item">
+
+                <div class="review-marker">02</div>
+
+                <div class="review-content">
+
+                    <h3>Quarterly Targets Review</h3>
+
+                    <p>
+                        Quarterly targets will be reviewed every
+                        quarter to assess progress against
+                        established targets.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="review-item">
+
+                <div class="review-marker">03</div>
+
+                <div class="review-content">
+
+                    <h3>Governing Council Review</h3>
+
+                    <p>
+                        Chairs and Conveners will submit a progress
+                        form every six months. The Governing Council
+                        will review these submissions to assess
+                        progress against annual targets.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="review-item">
+
+                <div class="review-marker">04</div>
+
+                <div class="review-content">
+
+                    <h3>Board of Directors Review</h3>
+
+                    <p>
+                        An annual review meeting will be held with
+                        the Governing Council to evaluate Council
+                        outcomes, composition and targets achieved.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h2>Governance. Accountability. Excellence.</h2>
+
+        <p>
+            Building a stronger organisation through effective
+            administration, collaborative leadership and measurable results.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT: COUNCIL POPUPS -->
+<script>
+
+// ========================================
+// COUNCIL DATA
+// EDIT MEMBER NAMES AND RESPONSIBILITIES HERE
+// ========================================
+
+const councilData = {
+
+    governing: {
+        name: "Governing Council",
+        icon: "🏛️",
+
+        members: [
+            "Add Member Name 1",
+            "Add Member Name 2",
+            "Add Member Name 3",
+            "Add Member Name 4",
+            "Add Member Name 5"
+        ],
+
+        responsibilities: [
+            "Decision-making on recommendations received from Major Councils.",
+            "Review and approval of important policy changes.",
+            "Monitoring overall Council performance.",
+            "Reviewing progress against organisational objectives."
+        ]
+    },
+
+
+    operations: {
+        name: "Operations Council",
+        icon: "🛠️",
+
+        members: [
+            "Add Member Name 1",
+            "Add Member Name 2",
+            "Add Member Name 3",
+            "Add Member Name 4",
+            "Add Member Name 5"
+        ],
+
+        responsibilities: [
+            "Add key responsibility 1",
+            "Add key responsibility 2",
+            "Add key responsibility 3",
+            "Add key responsibility 4"
+        ]
+    },
+
+
+    external: {
+        name: "External Affairs Council",
+        icon: "🌐",
+
+        members: [
+            "Add Member Name 1",
+            "Add Member Name 2",
+            "Add Member Name 3",
+            "Add Member Name 4",
+            "Add Member Name 5"
+        ],
+
+        responsibilities: [
+            "Add key responsibility 1",
+            "Add key responsibility 2",
+            "Add key responsibility 3",
+            "Add key responsibility 4"
+        ]
+    },
+
+
+    internal: {
+        name: "Internal Affairs Council",
+        icon: "🏢",
+
+        members: [
+            "Add Member Name 1",
+            "Add Member Name 2",
+            "Add Member Name 3",
+            "Add Member Name 4",
+            "Add Member Name 5"
+        ],
+
+        responsibilities: [
+            "Add key responsibility 1",
+            "Add key responsibility 2",
+            "Add key responsibility 3",
+            "Add key responsibility 4"
+        ]
+    },
+
+
+    quality: {
+        name: "Quality Control Council",
+        icon: "🧪",
+
+        members: [
+            "Add Member Name 1",
+            "Add Member Name 2",
+            "Add Member Name 3",
+            "Add Member Name 4",
+            "Add Member Name 5"
+        ],
+
+        responsibilities: [
+            "Add key responsibility 1",
+            "Add key responsibility 2",
+            "Add key responsibility 3",
+            "Add key responsibility 4"
+        ]
+    }
+
+};
+
+
+// ========================================
+// OPEN COUNCIL POPUP
+// ========================================
+
+function openCouncil(councilId) {
+
+    const council = councilData[councilId];
+
+    if (!council) return;
+
+    document.getElementById("modalIcon").textContent =
+        council.icon;
+
+    document.getElementById("modalTitle").textContent =
+        council.name;
+
+    const memberList =
+        document.getElementById("memberList");
+
+    const responsibilityList =
+        document.getElementById("responsibilityList");
+
+    // Clear previous details
+
+    memberList.replaceChildren();
+    responsibilityList.replaceChildren();
+
+
+    // Display Members
+
+    council.members.forEach(member => {
+
+        const li = document.createElement("li");
+
+        li.textContent = "👤 " + member;
+
+        memberList.appendChild(li);
+
+    });
+
+
+    // Display Responsibilities
+
+    council.responsibilities.forEach(item => {
+
+        const li = document.createElement("li");
+
+        li.textContent = "✓ " + item;
+
+        responsibilityList.appendChild(li);
+
+    });
+
+
+    // Show Popup
+
+    document.getElementById("councilModal")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+// ========================================
+// CLOSE POPUP
+// ========================================
+
+function closeCouncil() {
+
+    document.getElementById("councilModal")
+        .classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+// ========================================
+// CLOSE WHEN CLICKING OUTSIDE POPUP
+// ========================================
+
+function closeCouncilOutside(event) {
+
+    if (event.target.id === "councilModal") {
+        closeCouncil();
+    }
+
+}
+
+
+// ========================================
+// CLOSE POPUP USING ESCAPE KEY
+// ========================================
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeCouncil();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

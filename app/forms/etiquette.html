@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workstation Etiquette Table | Perfact Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #155540;
+      --secondary-color: #0e3a2c;
+      --accent-color: #2e7e5a;
+      --light-bg: #f5f8f4;
+      --card-bg: #ffffff;
+      --text-color: #0d2019;
+      --light-text: #4c6156;
+    }
+    
+    body {
+      font-family: 'Lato', sans-serif;
+      background: linear-gradient(135deg, #f5f8f4, #e2efe7);
+      margin: 0;
+      padding: 0;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: var(--card-bg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      padding: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+    }
+
+    h1 {
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 15px;
+      color: var(--primary-color);
+      font-family: 'Playfair Display', serif;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+    }
+
+    .contributors {
+      text-align: center;
+      margin-bottom: 30px;
+      font-style: italic;
+      color: var(--light-text);
+      font-family: 'Lato', sans-serif;
+    }
+
+    .etiquette-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 0.9em;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      font-family: 'Lato', sans-serif;
+    }
+
+    .etiquette-table thead tr {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      text-align: left;
+    }
+
+    .etiquette-table th,
+    .etiquette-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .etiquette-table tbody tr {
+      transition: all 0.3s;
+    }
+
+    .etiquette-table tbody tr:nth-of-type(even) {
+      background-color: rgba(46, 126, 90, 0.06);
+    }
+
+    .etiquette-table tbody tr:last-of-type {
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .etiquette-table tbody tr:hover {
+      background-color: rgba(46, 126, 90, 0.12);
+      transform: translateX(5px);
+    }
+
+    .serial-no {
+      font-weight: 600;
+      color: var(--primary-color);
+      text-align: center;
+      width: 60px;
+    }
+
+    .etiquette-table th.serial-no {
+      color: #ffffff;
+    }
+
+    .etiquette-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .etiquette-link:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--light-text);
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      font-family: 'Lato', sans-serif;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 30px;
+      }
+      
+      h1 {
+        font-size: 28px;
+      }
+      
+      .etiquette-table {
+        font-size: 0.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Workstation Etiquette</h1>
+    <div class="contributors">
+      By Perfact Group
+    </div>
+    
+    <table class="etiquette-table">
+      <thead>
+        <tr>
+          <th class="serial-no">No.</th>
+          <th>Etiquette Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="serial-no">1</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Communication%20(including%20email%20%26%20chats).docx?d=w35ac331bea8c590de2b45480ba20b565&csf=1&web=1&e=w3oCUm" class="etiquette-link">Communication (including email &amp; chats)</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">2</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Feedback%20%26%20Criticism.docx?d=w4deed60ec7ae54bf7cdb34beecfbccf5&csf=1&web=1&e=4CmRjk" class="etiquette-link">Feedback &amp; Criticism</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">3</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Housekeeping%20%26%20Cleanliness_Hygiene.docx?d=w3b672c07f96556900ecab320247e9818&csf=1&web=1&e=cDVgR5" class="etiquette-link">Housekeeping &amp; Cleanliness/Hygiene</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">4</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Lunch_food%20related%20.docx?d=wa2a3316c09e35799fe8b76e359712133&csf=1&web=1&e=e2AxXL" class="etiquette-link">Lunch/food related</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">5</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Meeting%20from%20rooms.docx?d=wced4919562b1529a89edc99ec331d2e6&csf=1&web=1&e=l3cHMJ" class="etiquette-link">Meeting from rooms</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">6</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/New%20Joinee_%20Intern%20Etiquette.docx?d=wb57e8573b9af54c1b2d797a77e553379&csf=1&web=1&e=Dogpw5" class="etiquette-link">New Joinee/ Intern Etiquette</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">7</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Noise%20Management%20%26%20Focus.docx?d=wd37107ac3cd4589ece5de3c096f4ab97&csf=1&web=1&e=OyPtng" class="etiquette-link">Noise Management &amp; Focus</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">8</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Office%20Etiquette%20%26%20Dress%20Code.docx?d=w5a4a445082a057851a070de6a727d6fd&csf=1&web=1&e=f6RfXF" class="etiquette-link">Office Etiquette &amp; Dress Code</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">9</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Office%20Etiquette%20in%20Training%20%26%20Development.docx?d=w49fd69549a445f0b938004f771df2153&csf=1&web=1&e=wdG4dQ" class="etiquette-link">Office Etiquette in Training &amp; Development</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">10</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Party%20related%20Etiquettes.docx?d=wec5b136a49d957de5168abd96d94cf72&csf=1&web=1&e=ye1GIa" class="etiquette-link">Party related Etiquettes</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">11</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Punctuality%20%26%20Attendance.docx?d=w9fe4f70125815f3636c6a30c718c809a&csf=1&web=1&e=jVNetP" class="etiquette-link">Punctuality &amp; Attendance</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">12</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Resource%20Usage%20Etiquette.docx?d=we6ac319a0e305904d93a3f9b40a3cb21&csf=1&web=1&e=jIjues" class="etiquette-link">Resource Usage Etiquette</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">13</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Respecting%20Hierarchies%20%26%20Workflows.docx?d=w8fab7f656b355d8ead42ed054d799428&csf=1&web=1&e=KxpJDr" class="etiquette-link">Respecting Hierarchies &amp; Workflows</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">14</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Security%20%26%20Responsibility%20of%20Belongings.docx?d=waaca71e0a8895a10c65c0953b0dd56bd&csf=1&web=1&e=DhnU2O" class="etiquette-link">Security &amp; Responsibility of Belongings</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">15</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Team%20Conduct%20%26%20Collaboration%20.docx?d=w29467970be4d5fb2543b8004ad29160e&csf=1&web=1&e=7eS4XR" class="etiquette-link">Team Conduct &amp; Collaboration</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">16</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Workstation%20Etiquette.docx?d=w3d2684615d2a58d3194bd5524eb95cb3&csf=1&web=1&e=AP3p18" class="etiquette-link">Workstation Etiquette</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">17</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/IT%20related%20(hardware%20%26%20software).docx?d=w3c85f10d19275dc1264053bdd394b89a&csf=1&web=1&e=Tz8Wl0" class="etiquette-link">IT related (hardware &amp; software)</a></td>
+        </tr>
+        <tr>
+          <td class="serial-no">18</td>
+          <td><a href="https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/Etiquette/Sustainability%20at%20Workplace.docx?d=w95fd4b00c03c5f177370c674949a78ad&csf=1&web=1&e=NnOR4r" class="etiquette-link">Sustainability at Workplace</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

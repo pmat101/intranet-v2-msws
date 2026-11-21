@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Saturday Work & Rotational Offs Policy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F3F8F4;
+    color: #263D32;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #145A38, #238653);
+    padding: 55px 35px;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    right: -65px;
+    top: -100px;
+}
+
+.header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.header p {
+    color: #E0F0E5;
+    max-width: 650px;
+    margin: auto;
+    font-size: 15px;
+}
+
+/* SECTIONS */
+.section {
+    margin-top: 35px;
+}
+
+.section-title {
+    font-size: 23px;
+    font-weight: 800;
+    color: #176B45;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    color: #75877B;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* SATURDAY SCHEDULE */
+.schedule {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.day-card {
+    background: #FFFFFF;
+    border-radius: 13px;
+    padding: 23px 16px;
+    border: 1px solid #E1EBE3;
+    box-shadow: 0 4px 14px rgba(28, 80, 50, 0.04);
+    transition: 0.3s;
+}
+
+.day-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(28, 80, 50, 0.10);
+}
+
+.day-number {
+    color: #82958A;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.day-card h3 {
+    font-size: 21px;
+    margin: 9px 0 13px;
+    color: #24543A;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.off {
+    color: #176B45;
+    background: #E4F5E9;
+}
+
+.wfo {
+    color: #267348;
+    background: #E8F2EB;
+}
+
+.day-card p {
+    font-size: 13px;
+    color: #75877B;
+    margin-top: 13px;
+}
+
+/* 5TH SATURDAY HIGHLIGHT */
+.highlight {
+    background: #FFFFFF;
+    border-left: 4px solid #238653;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    box-shadow: 0 3px 12px rgba(28, 80, 50, 0.04);
+}
+
+.highlight strong {
+    color: #176B45;
+}
+
+.highlight p {
+    color: #687D70;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* ROLE CARDS */
+.roles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.role-card {
+    background: #FFFFFF;
+    padding: 23px;
+    border: 1px solid #E1EBE3;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.role-card:hover {
+    border-color: #A8CFB4;
+    box-shadow: 0 6px 18px rgba(28, 80, 50, 0.06);
+}
+
+.role-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.role-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: #E8F2EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.role-heading h3 {
+    font-size: 16px;
+    color: #24543A;
+}
+
+.role-list {
+    list-style: none;
+}
+
+.role-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid #EDF2EE;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #687D70;
+}
+
+.role-list li:last-child {
+    border-bottom: none;
+}
+
+/* GUIDELINES */
+.guidelines {
+    background: #FFFFFF;
+    padding: 26px;
+    border: 1px solid #E1EBE3;
+    border-radius: 13px;
+}
+
+.guideline-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.guideline-item:last-child {
+    margin-bottom: 0;
+}
+
+.guideline-icon {
+    min-width: 38px;
+    height: 38px;
+    background: #E8F2EB;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.guideline-item h4 {
+    color: #24543A;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.guideline-item p {
+    color: #75877B;
+    font-size: 13px;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(135deg, #145A38, #238653);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 35px;
+    border-radius: 13px;
+}
+
+.footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    color: #E0F0E5;
+    font-size: 13px;
+}
+
+.footer .contact {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 17px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 800px) {
+    .schedule {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+}
+
+@media(max-width: 550px) {
+    .container {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .header {
+        padding: 40px 20px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .schedule,
+    .roles {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .day-card {
+        padding: 19px;
+    }
+
+    .role-list li {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="tag">EMPLOYEE WORK POLICY</div>
+
+        <h1>Saturday Work &<br>Rotational Offs Policy</h1>
+
+        <p>
+            A structured Saturday working schedule designed to
+            maintain operational efficiency while ensuring a
+            healthy work-life balance for all employees.
+        </p>
+    </header>
+
+    <!-- GENERAL GUIDELINES -->
+    <section class="section">
+
+        <h2 class="section-title">📋 General Guidelines</h2>
+
+        <p class="section-subtitle">
+            Applicable to all employees, regardless of role,
+            designation, or employment status.
+        </p>
+
+        <div class="schedule">
+
+            <div class="day-card">
+                <span class="day-number">First Saturday</span>
+                <h3>1st Saturday</h3>
+                <span class="status wfo">WFO</span>
+                <p>Mandatory working day from the office.</p>
+            </div>
+
+            <div class="day-card">
+                <span class="day-number">Second Saturday</span>
+                <h3>2nd Saturday</h3>
+                <span class="status off">OFF</span>
+                <p>Monthly scheduled day off for all employees.</p>
+            </div>
+
+            <div class="day-card">
+                <span class="day-number">Third Saturday</span>
+                <h3>3rd Saturday</h3>
+                <span class="status off">OFF</span>
+                <p>Monthly scheduled day off for all employees.</p>
+            </div>
+
+            <div class="day-card">
+                <span class="day-number">Fourth Saturday</span>
+                <h3>4th Saturday</h3>
+                <span class="status wfo">WFO</span>
+                <p>Mandatory working day from the office.</p>
+            </div>
+
+        </div>
+
+        <div class="highlight">
+
+            <strong>★ Important: 5th Saturday</strong>
+
+            <p>
+                Whenever a month has a 5th Saturday, it will be
+                a mandatory working day from the office for all employees.
+            </p>
+
+            <span class="status wfo" style="margin-top:12px;">
+                WFO – ALL EMPLOYEES
+            </span>
+
+        </div>
+    </section>
+
+    <!-- ROLE BASED GUIDELINES -->
+    <section class="section">
+
+        <h2 class="section-title">👥 Role-Based Guidelines</h2>
+
+        <p class="section-subtitle">
+            The same Saturday schedule applies to every employee category.
+        </p>
+
+        <div class="roles">
+
+            <!-- TEAM ASSOCIATES -->
+            <div class="role-card">
+
+                <div class="role-heading">
+                    <div class="role-icon">🛠️</div>
+                    <h3>Team Associates (TAs)</h3>
+                </div>
+
+                <ul class="role-list">
+                    <li>1st & 4th Saturdays <span class="status wfo">WFO</span></li>
+                    <li>2nd & 3rd Saturdays <span class="status off">OFF</span></li>
+                    <li>5th Saturday <span class="status wfo">WFO</span></li>
+                </ul>
+
+            </div>
+
+            <!-- TRAINEES -->
+            <div class="role-card">
+
+                <div class="role-heading">
+                    <div class="role-icon">🎓</div>
+                    <h3>Trainees</h3>
+                </div>
+
+                <ul class="role-list">
+                    <li>1st & 4th Saturdays <span class="status wfo">WFO</span></li>
+                    <li>2nd & 3rd Saturdays <span class="status off">OFF</span></li>
+                    <li>5th Saturday <span class="status wfo">WFO</span></li>
+                </ul>
+
+            </div>
+
+            <!-- PROBATIONERS -->
+            <div class="role-card">
+
+                <div class="role-heading">
+                    <div class="role-icon">🔄</div>
+                    <h3>Probationers</h3>
+                </div>
+
+                <ul class="role-list">
+                    <li>1st & 4th Saturdays <span class="status wfo">WFO</span></li>
+                    <li>2nd & 3rd Saturdays <span class="status off">OFF</span></li>
+                    <li>5th Saturday <span class="status wfo">WFO</span></li>
+                </ul>
+
+            </div>
+
+            <!-- CONFIRMED EMPLOYEES -->
+            <div class="role-card">
+
+                <div class="role-heading">
+                    <div class="role-icon">✅</div>
+                    <h3>Confirmed Employees</h3>
+                </div>
+
+                <ul class="role-list">
+                    <li>1st & 4th Saturdays <span class="status wfo">WFO</span></li>
+                    <li>2nd & 3rd Saturdays <span class="status off">OFF</span></li>
+                    <li>5th Saturday <span class="status wfo">WFO</span></li>
+                </ul>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SCHEDULING AND COMMUNICATION -->
+    <section class="section">
+
+        <h2 class="section-title">📢 Scheduling & Communication</h2>
+
+        <p class="section-subtitle">
+            Important instructions for monthly planning and coordination.
+        </p>
+
+        <div class="guidelines">
+
+            <div class="guideline-item">
+
+                <div class="guideline-icon">📅</div>
+
+                <div>
+                    <h4>Monthly Schedule Confirmation</h4>
+
+                    <p>
+                        Saturday work schedules will be confirmed and
+                        communicated monthly by the respective team or manager.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="guideline-item">
+
+                <div class="guideline-icon">🤝</div>
+
+                <div>
+                    <h4>Team Coordination</h4>
+
+                    <p>
+                        All teams are expected to plan collaboratively
+                        to ensure consistent operational coverage during
+                        working Saturdays.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="guideline-item">
+
+                <div class="guideline-icon">💬</div>
+
+                <div>
+                    <h4>Queries & Clarifications</h4>
+
+                    <p>
+                        For any specific cases, exceptions, or
+                        clarifications, employees should contact
+                        their respective manager directly.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h3>Work Together. Grow Together.</h3>
+
+        <p>
+            Let's maintain productivity while enabling a fair,
+            structured, and balanced weekend policy for everyone.
+        </p>
+
+        <div class="contact">Thank You!</div>
+
+    </footer>
+
+</div>
+
+</body>
+</html>
