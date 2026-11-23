@@ -1,0 +1,274 @@
+/* Perfact apps, semantic tokens. Specification: docs/docs_v5/Foundations.md
+   Pages use the semantic names below only (--pf-color-*, --pf-space-*, --pf-radius-*,
+   --pf-font-*, --pf-motion-*, --pf-z-*). The ramp names (--pf-ramp-*) exist so the
+   semantic layer can be read; components never use them directly. */
+
+/* ---------- 1. Foundation ramps ---------- */
+:root {
+  --pf-ramp-ink: #112a1e;
+  --pf-ramp-white: #ffffff;
+
+  --pf-ramp-green-100: #eaf5ee;
+  --pf-ramp-green-200: #c4e3cf;
+  --pf-ramp-green-700: #0b7743;
+  --pf-ramp-green-900: #123a28;
+  --pf-ramp-leaf-400: #67c879;
+
+  --pf-ramp-neutral-100: #f5f7f6;
+  --pf-ramp-neutral-300: #d2d8d5;
+  --pf-ramp-neutral-500: #7d8783;
+  --pf-ramp-neutral-700: #69726e;
+  --pf-ramp-neutral-800: #2f3833;
+  --pf-ramp-neutral-900: #3a413e;
+  --pf-ramp-neutral-1000: #18221d;
+
+  --pf-ramp-gold-100: #fff3cc;
+  --pf-ramp-gold-300: #ffca37;
+  --pf-ramp-gold-700: #7a5200;
+  --pf-ramp-gold-900: #3b2b06;
+
+  --pf-ramp-red-100: #fbe9e7;
+  --pf-ramp-red-300: #f5a39a;
+  --pf-ramp-red-700: #b42318;
+  --pf-ramp-red-900: #401512;
+
+  --pf-ramp-blue-100: #e4edf8;
+  --pf-ramp-blue-600: #3671c0;
+  --pf-ramp-blue-700: #2b5a9b;
+  --pf-ramp-blue-900: #132a47;
+  --pf-ramp-sky-400: #62b6e8;
+  --pf-ramp-sky-500: #2f98d3;
+  --pf-ramp-clay-600: #a65a2e;
+}
+
+/* ---------- 2. Theme-independent tokens ---------- */
+:root {
+  /* Type */
+  --pf-font-family-sans: "Fira Sans", "Hind", "Aptos", "Segoe UI", system-ui, sans-serif;
+  --pf-font-family-mono: "Fira Mono", "Aptos Mono", "Cascadia Mono", Consolas, monospace;
+  --pf-font-family-dense: "Fira Sans Condensed", "Fira Sans", "Aptos Narrow", "Aptos", sans-serif;
+  --pf-font-family-hindi: "Hind", "Nirmala UI", sans-serif;
+
+  --pf-font-size-body: 16px;
+  --pf-font-size-h3: 18.67px;
+  --pf-font-size-h2: 24px;
+  --pf-font-size-h1: 32px;
+  --pf-font-size-figure: 37.33px;
+
+  --pf-font-weight-regular: 400;
+  --pf-font-weight-medium: 500;
+  --pf-font-weight-strong: 600;
+  --pf-font-weight-bold: 700;
+
+  --pf-line-height-body: 1.5;
+  --pf-line-height-hindi: 1.6;
+  --pf-line-height-heading: 1.25;
+  --pf-letter-spacing-eyebrow: 0.14em;
+  --pf-measure: 40em;
+
+  /* Space, on the 8 px scale with a 4 px half step */
+  --pf-space-050: 4px;
+  --pf-space-100: 8px;
+  --pf-space-150: 12px;
+  --pf-space-200: 16px;
+  --pf-space-300: 24px;
+  --pf-space-400: 32px;
+  --pf-space-600: 48px;
+  --pf-space-800: 64px;
+
+  /* Shape */
+  --pf-radius-lozenge: 2px;
+  --pf-radius-control: 4px;
+  --pf-radius-overlay: 8px;
+  --pf-radius-round: 999px;
+  --pf-border-width: 1px;
+  --pf-border-width-indicator: 2px;
+  --pf-focus-width: 2px;
+  --pf-focus-offset: 2px;
+
+  /* Sizes */
+  --pf-size-control: 40px;
+  --pf-size-control-large: 48px;
+  --pf-size-icon: 24px;
+  --pf-size-icon-small: 20px;
+  --pf-size-header: 64px;
+  --pf-size-logo: 120px;
+  --pf-size-content-max: 1280px;
+  --pf-size-dialog: 560px;
+  --pf-size-dialog-wide: 800px;
+
+  /* Motion */
+  --pf-motion-duration-instant: 100ms;
+  --pf-motion-duration-short: 160ms;
+  --pf-motion-duration-medium: 240ms;
+  --pf-motion-duration-long: 360ms;
+  --pf-motion-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --pf-motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --pf-motion-ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* Layers */
+  --pf-z-base: 0;
+  --pf-z-sticky: 10;
+  --pf-z-header: 20;
+  --pf-z-menu: 40;
+  --pf-z-scrim: 90;
+  --pf-z-dialog: 100;
+  --pf-z-toast: 200;
+}
+
+/* ---------- 3. Light theme (default, and the only theme in print) ---------- */
+:root {
+  color-scheme: light;
+
+  --pf-color-text: var(--pf-ramp-ink);
+  --pf-color-text-subtle: var(--pf-ramp-neutral-900);
+  --pf-color-text-subtlest: var(--pf-ramp-neutral-700);
+  --pf-color-text-brand: var(--pf-ramp-green-700);
+  --pf-color-text-inverse: var(--pf-ramp-white);
+  --pf-color-text-disabled: var(--pf-ramp-neutral-700);
+  --pf-color-link: var(--pf-ramp-green-700);
+
+  --pf-elevation-surface: var(--pf-ramp-white);
+  --pf-elevation-surface-raised: var(--pf-ramp-white);
+  --pf-elevation-surface-overlay: var(--pf-ramp-white);
+  --pf-elevation-shadow-overlay: 0 8px 24px rgb(17 42 30 / 0.16), 0 1px 3px rgb(17 42 30 / 0.12);
+
+  --pf-color-background-neutral: var(--pf-ramp-neutral-100);
+  --pf-color-background-neutral-hovered: #ebefed;
+  --pf-color-background-brand-subtlest: var(--pf-ramp-green-100);
+  --pf-color-background-brand-subtle: var(--pf-ramp-green-200);
+  --pf-color-background-brand-bold: var(--pf-ramp-green-700);
+  --pf-color-background-brand-bold-hovered: #096438;
+  --pf-color-background-selected: var(--pf-ramp-green-100);
+  --pf-color-background-disabled: var(--pf-ramp-neutral-100);
+  --pf-color-background-inverse: var(--pf-ramp-ink);
+  --pf-color-scrim: rgb(17 42 30 / 0.5);
+
+  --pf-color-border: var(--pf-ramp-neutral-300);
+  --pf-color-border-bold: var(--pf-ramp-neutral-700);
+  --pf-color-border-brand: var(--pf-ramp-green-700);
+  --pf-color-border-focused: var(--pf-ramp-blue-600);
+  --pf-color-border-danger: var(--pf-ramp-red-700);
+
+  --pf-color-accent: var(--pf-ramp-gold-300);
+
+  --pf-color-text-success: var(--pf-ramp-green-700);
+  --pf-color-background-success: var(--pf-ramp-green-100);
+  --pf-color-text-warning: var(--pf-ramp-gold-700);
+  --pf-color-background-warning: var(--pf-ramp-gold-100);
+  --pf-color-text-danger: var(--pf-ramp-red-700);
+  --pf-color-background-danger: var(--pf-ramp-red-100);
+  --pf-color-text-information: var(--pf-ramp-blue-700);
+  --pf-color-background-information: var(--pf-ramp-blue-100);
+  --pf-color-text-neutral: var(--pf-ramp-neutral-900);
+  --pf-color-background-status-neutral: var(--pf-ramp-neutral-100);
+
+  --pf-color-table-header: var(--pf-ramp-green-700);
+  --pf-color-table-header-text: var(--pf-ramp-white);
+  --pf-color-table-band: var(--pf-ramp-green-100);
+
+  --pf-chart-1: var(--pf-ramp-green-700);
+  --pf-chart-2: var(--pf-ramp-blue-600);
+  --pf-chart-3: var(--pf-ramp-gold-300);
+  --pf-chart-4: var(--pf-ramp-sky-500);
+  --pf-chart-5: var(--pf-ramp-clay-600);
+  --pf-chart-6: var(--pf-ramp-leaf-400);
+  --pf-chart-7: var(--pf-ramp-green-900);
+  --pf-chart-8: var(--pf-ramp-neutral-700);
+  --pf-chart-grid: var(--pf-ramp-neutral-300);
+  --pf-chart-panel: var(--pf-ramp-white);
+}
+
+/* ---------- 4. Dark theme ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --pf-color-text: var(--pf-ramp-white);
+  --pf-color-text-subtle: var(--pf-ramp-green-100);
+  --pf-color-text-subtlest: var(--pf-ramp-neutral-300);
+  --pf-color-text-brand: var(--pf-ramp-leaf-400);
+  --pf-color-text-inverse: var(--pf-ramp-ink);
+  --pf-color-text-disabled: var(--pf-ramp-neutral-500);
+  --pf-color-link: var(--pf-ramp-leaf-400);
+
+  --pf-elevation-surface: var(--pf-ramp-ink);
+  --pf-elevation-surface-raised: var(--pf-ramp-neutral-1000);
+  --pf-elevation-surface-overlay: var(--pf-ramp-neutral-1000);
+  --pf-elevation-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px var(--pf-ramp-neutral-800);
+
+  --pf-color-background-neutral: var(--pf-ramp-neutral-1000);
+  --pf-color-background-neutral-hovered: #202b26;
+  --pf-color-background-brand-subtlest: var(--pf-ramp-green-900);
+  --pf-color-background-brand-subtle: #1a4a34;
+  --pf-color-background-brand-bold: var(--pf-ramp-leaf-400);
+  --pf-color-background-brand-bold-hovered: #82d491;
+  --pf-color-background-selected: var(--pf-ramp-green-900);
+  --pf-color-background-disabled: var(--pf-ramp-neutral-1000);
+  --pf-color-background-inverse: var(--pf-ramp-green-100);
+  --pf-color-scrim: rgb(0 0 0 / 0.6);
+
+  --pf-color-border: var(--pf-ramp-neutral-800);
+  --pf-color-border-bold: var(--pf-ramp-neutral-500);
+  --pf-color-border-brand: var(--pf-ramp-leaf-400);
+  --pf-color-border-focused: var(--pf-ramp-sky-400);
+  --pf-color-border-danger: var(--pf-ramp-red-300);
+
+  --pf-color-text-success: var(--pf-ramp-leaf-400);
+  --pf-color-background-success: var(--pf-ramp-green-900);
+  --pf-color-text-warning: var(--pf-ramp-gold-100);
+  --pf-color-background-warning: var(--pf-ramp-gold-900);
+  --pf-color-text-danger: var(--pf-ramp-red-300);
+  --pf-color-background-danger: var(--pf-ramp-red-900);
+  --pf-color-text-information: var(--pf-ramp-sky-400);
+  --pf-color-background-information: var(--pf-ramp-blue-900);
+  --pf-color-text-neutral: var(--pf-ramp-neutral-300);
+  --pf-color-background-status-neutral: var(--pf-ramp-neutral-1000);
+
+  --pf-color-table-header: var(--pf-ramp-green-900);
+  --pf-color-table-header-text: var(--pf-ramp-white);
+  --pf-color-table-band: var(--pf-ramp-neutral-1000);
+
+  /* Charts keep their light series on a raised light panel (Foundations 2.6) */
+  --pf-chart-panel: var(--pf-ramp-white);
+}
+
+/* ---------- 5. Print: always the light theme ----------
+   The selectors carry the same weight as the dark rule above and come later,
+   so a page left in dark mode still prints light. */
+@media print {
+  html:root:not([data-theme]),
+  html:root[data-theme] {
+    color-scheme: light;
+    --pf-color-text: var(--pf-ramp-ink);
+    --pf-color-text-subtle: var(--pf-ramp-neutral-900);
+    --pf-color-text-subtlest: var(--pf-ramp-neutral-700);
+    --pf-color-text-brand: var(--pf-ramp-green-700);
+    --pf-color-text-inverse: var(--pf-ramp-white);
+    --pf-color-link: var(--pf-ramp-green-700);
+    --pf-elevation-surface: var(--pf-ramp-white);
+    --pf-elevation-surface-raised: var(--pf-ramp-white);
+    --pf-elevation-surface-overlay: var(--pf-ramp-white);
+    --pf-elevation-shadow-overlay: none;
+    --pf-color-background-neutral: var(--pf-ramp-neutral-100);
+    --pf-color-background-brand-subtlest: var(--pf-ramp-green-100);
+    --pf-color-background-brand-subtle: var(--pf-ramp-green-200);
+    --pf-color-background-brand-bold: var(--pf-ramp-green-700);
+    --pf-color-background-selected: var(--pf-ramp-white);
+    --pf-color-border: var(--pf-ramp-neutral-300);
+    --pf-color-border-bold: var(--pf-ramp-neutral-700);
+    --pf-color-border-brand: var(--pf-ramp-green-700);
+    --pf-color-text-success: var(--pf-ramp-green-700);
+    --pf-color-background-success: var(--pf-ramp-green-100);
+    --pf-color-text-warning: var(--pf-ramp-gold-700);
+    --pf-color-background-warning: var(--pf-ramp-gold-100);
+    --pf-color-text-danger: var(--pf-ramp-red-700);
+    --pf-color-background-danger: var(--pf-ramp-red-100);
+    --pf-color-text-information: var(--pf-ramp-blue-700);
+    --pf-color-background-information: var(--pf-ramp-blue-100);
+    --pf-color-text-neutral: var(--pf-ramp-neutral-900);
+    --pf-color-background-status-neutral: var(--pf-ramp-neutral-100);
+    --pf-color-table-header: var(--pf-ramp-green-700);
+    --pf-color-table-header-text: var(--pf-ramp-white);
+    --pf-color-table-band: var(--pf-ramp-green-100);
+  }
+}
