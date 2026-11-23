@@ -583,9 +583,9 @@
 
     <div class="shead">
       <h2>Teams</h2>
-   </div>
+    </div>
 
-   <div id="team-slider"></div>
+    <div id="team-slider"></div>
 
   </section>
 
@@ -641,7 +641,7 @@ loadTopbar();
 <script src="/lib/vendor/msal-browser.min.js"></script>
 
 
-<<script type="module">
+<script type="module">
 
 import {
   initAuth,
@@ -677,18 +677,18 @@ const PRIMARY=[
 
 const GROUPS={
   Quality:[
-    ["QMSP, October 2025","#"],
-    ["Annexures to QMSP","#"],
-    ["Quality policy","#"],
-    ["Quality control procedure","#"],
-    ["Certificates","#"]
+    ["QMSP, October 2025","https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/HR%20Policies%20new%20intranet/Quality%20Management%20System%20Procedure%20(QMSP)%20-%20PESPL_ACCR_QMSP_01102025.docx?d=w03e7371c9d444a429329205db76c6020&csf=1&web=1&e=3I3ISk"],
+    ["Annexures to QMSP","https://perfactgroup933-my.sharepoint.com/:w:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/HR%20Policies%20new%20intranet/Annexures%20to%20QMSP%20Oct%202025.docx?d=w3173b2fee1e54d6b953d7730959aca25&csf=1&web=1&e=Lh9CMV"],
+    ["Quality policy","https://perfactgroup933-my.sharepoint.com/:b:/r/personal/oasis_login_perfactgroup_in/Documents/INTRANET-%20GDrive/HR%20Policies%20new%20intranet/QUALITY%20POLICY.pdf?d=w0735ad32fc67444d8447f280719f39c8&csf=1&web=1&e=BMj453"],
+    ["Quality control procedure","qcp.html"],
+    ["Certificates","certificates.html"]
   ],
 
   People:[
-    ["HR policies","#"],
-    ["greytHR portal","#"],
-    ["Etiquette","#"],
-    ["Councils","#"]
+    ["HR policies","HRPolicies.html"],
+    ["greytHR portal","https://perfactgroup.greythr.com"],
+    ["Etiquette","etiquette.html"],
+    ["Councils","council.html"]
   ],
 
   Office:[
@@ -704,19 +704,6 @@ const GROUPS={
   ]
 };
 
-const TEAM={
-  name:"Fountain",
-  head:["Rachna Dogra","Business head"],
-  leader:["Amit Yadav","Team leader"],
-  members:[
-    "Dharmander Yadav",
-    "Sonu Singh",
-    "Tarun Yadav",
-    "Meenakshi Yadav",
-    "Shalini Pal"
-  ]
-};
-
 
 /* HELPERS */
 
@@ -727,17 +714,6 @@ const esc=s=>String(s)
   .replace(/</g,"&lt;")
   .replace(/>/g,"&gt;")
   .replace(/"/g,"&quot;");
-
-function initials(name){
-
-  const words=name.split(/\s+/);
-
-  return (
-    words[0][0]+
-    (words.length>1?
-      words[words.length-1][0]:"")
-  ).toUpperCase();
-}
 
 
 /* CONTENT */
@@ -796,51 +772,10 @@ function render(){
   ).join("");
 
 
-  $("team").innerHTML=`
-
-    <div class="leads">
-
-      ${person(TEAM.head,true)}
-      ${person(TEAM.leader,true)}
-
-    </div>
-
-    <div class="members">
-
-      ${TEAM.members
-        .map(x=>person([x,""]))
-        .join("")}
-
-    </div>
-
-  `;
-
-
   $("foot").innerHTML=`
     <a href="/forms/">Forms</a>
     <a href="#">SOPs</a>
     <a href="#">All updates</a>
-  `;
-}
-
-
-function person(data,big=false){
-
-  return `
-    <div class="person">
-
-      <span
-        class="mono"
-        ${big?"style=\"width:56px;height:56px;font-size:18px\"":""}>
-        ${initials(data[0])}
-      </span>
-
-      <span>
-        <b>${esc(data[0])}</b>
-        ${data[1]?`<i>${esc(data[1])}</i>`:""}
-      </span>
-
-    </div>
   `;
 }
 
