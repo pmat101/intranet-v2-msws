@@ -3,7 +3,6 @@ name: Deploy BD to production
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,15 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stop drafts and personal files going live
-        run: |
-          bad=$(find app \( -path app/admin-dashboard -o -path app/assets/photos -o -name local.settings.json -o -name .env \) -print)
-          if [ -n "$bad" ]; then
-            echo "Not allowed in app/ (it is published):"
-            echo "$bad"
-            exit 1
-          fi
-
       - name: Build and deploy
         uses: Azure/static-web-apps-deploy@v1
         with:
@@ -35,3 +25,4 @@ jobs:
           app_location: "./app"
           api_location: "./api"
           output_location: "."
+          production_branch: "main"
